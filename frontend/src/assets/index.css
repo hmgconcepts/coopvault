@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background-color: #f5f0e8;
+    color: #1a1a2e;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Scrollbar */
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: #f5f0e8; }
+  ::-webkit-scrollbar-thumb  { background: #c9a84c; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #0f1f3d; }
+
+  /* Reusable input style */
+  .coop-input {
+    @apply w-full border border-[#e5ddd0] rounded-lg px-3 py-2.5 text-sm
+           focus:outline-none focus:ring-2 focus:ring-[#0f1f3d]/20
+           bg-white placeholder-gray-400 transition-all;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-[#0f1f3d] text-white px-4 py-2.5 rounded-lg text-sm font-semibold
+           hover:bg-[#1a335c] transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply border border-[#e5ddd0] text-gray-600 px-4 py-2.5 rounded-lg text-sm font-semibold
+           hover:bg-[#f5f0e8] transition-colors;
+  }
+
+  /* Card */
+  .coop-card {
+    @apply bg-white rounded-xl border border-[#e5ddd0] p-5;
+  }
+
+  /* Table */
+  .coop-table {
+    @apply w-full text-sm bg-white rounded-xl border border-[#e5ddd0] overflow-hidden;
+  }
+
+  .coop-table thead tr {
+    @apply bg-[#f5f0e8] border-b border-[#e5ddd0];
+  }
+
+  .coop-table th {
+    @apply text-left px-4 py-3 text-xs font-bold text-[#0f1f3d] uppercase tracking-wide;
+  }
+
+  .coop-table td {
+    @apply px-4 py-3 border-t border-[#e5ddd0];
+  }
+
+  .coop-table tbody tr:hover {
+    @apply bg-[#f5f0e8]/50;
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide-in for modals */
+  .slide-up {
+    animation: slideUp 0.25s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}

@@ -1,0 +1,41 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/backend"
+    schedule:
+      interval: weekly
+    reviewers:
+      - cssadewale
+    labels:
+      - dependencies
+      - python
+
+  - package-ecosystem: npm
+    directory: "/frontend"
+    schedule:
+      interval: weekly
+    reviewers:
+      - cssadewale
+    labels:
+      - dependencies
+      - javascript
+
+  - package-ecosystem: npm
+    directory: "/mobile"
+    schedule:
+      interval: weekly
+    reviewers:
+      - cssadewale
+    labels:
+      - dependencies
+      - mobile
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    reviewers:
+      - cssadewale
+    labels:
+      - dependencies
+      - docker

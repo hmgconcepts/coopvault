@@ -1,0 +1,104 @@
+# ─────────────────────────────────────────────────────────────
+#  CoopVault — .gitignore
+#  Author: Adewale Samson Adeagbo
+# ─────────────────────────────────────────────────────────────
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ── Environment & Secrets ─────────────────────────────────────
+# NEVER commit .env files — they contain secrets
+backend/.env
+frontend/.env
+mobile/.env
+.env
+.env.local
+.env.production
+.env.staging
+
+# ── FastAPI / Alembic ─────────────────────────────────────────
+*.db
+*.sqlite3
+alembic/versions/*.pyc
+
+# ── ML Models (large binary files — store on server) ─────────
+/tmp/coopvault_models/
+*.pkl
+*.joblib
+*.h5
+*.onnx
+models/
+
+# ── Node.js / Frontend ────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+
+# Build output
+frontend/dist/
+frontend/.vite/
+mobile/.expo/
+mobile/dist/
+
+# ── IDE & Editor ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────────────────────────
+*.log
+docker-compose.override.yml
+
+# ── Testing ───────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ── Celery ────────────────────────────────────────────────────
+celerybeat-schedule
+celerybeat.pid
+
+# ── ReportLab / Generated files ───────────────────────────────
+*.pdf
+*.xlsx
+# (keep templates, ignore generated output)
+!backend/templates/
+
+# ── Miscellaneous ─────────────────────────────────────────────
+*.bak
+*.tmp
+*.orig
+.cache/

@@ -1,0 +1,93 @@
+name: CoopVault CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+
+  # ── Backend Checks ────────────────────────────────────────────────────────
+  backend:
+    name: Backend — Lint & Type Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+          pip install flake8 mypy
+
+      - name: Lint with flake8
+        run: |
+          cd backend
+          # Stop on syntax errors or undefined names (critical)
+          flake8 app/ --count --select=E9,F63,F7,F82 --show-source --statistics
+          # Warnings only — don't fail on style issues
+          flake8 app/ --count --exit-zero --max-complexity=10 --max-line-length=120 --statistics
+
+      - name: Verify imports resolve
+        run: |
+          cd backend
+          python -c "from app.core.config import settings; print('Config OK')"
+          python -c "from app.models.models import Member; print('Models OK')"
+          python -c "from app.models.phase4_models import Branch; print('Phase4 Models OK')"
+          python -c "from app.models.phase5_models import Federation; print('Phase5 Models OK')"
+
+  # ── Frontend Checks ───────────────────────────────────────────────────────
+  frontend:
+    name: Frontend — Build Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm ci
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm run build
+        env:
+          VITE_API_URL: https://coopvault-api.onrender.com
+
+  # ── Security Scan ─────────────────────────────────────────────────────────
+  security:
+    name: Security — Secret Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for accidentally committed secrets
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: ${{ github.event.repository.default_branch }}
+          head: HEAD
+          extra_args: --only-verified
